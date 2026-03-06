@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iryna · March 8th</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fff9f0 0%, #ffe6f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+            box-shadow: 0 30px 50px rgba(190, 80, 120, 0.15),
+                        0 10px 25px rgba(0, 0, 0, 0.05),
+                        inset 0 2px 4px rgba(255,255,240,0.8);
+            border: 1px solid rgba(255,220,240,0.6);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* upper floral band */
+        .hero {
+            background: linear-gradient(120deg, #fda4af 0%, #ffb3c6 40%, #ffc9d9 100%);
+            padding: 2.2rem 2rem 1.8rem 2rem;
+            text-align: center;
+            border-bottom: 3px dashed #fff2d7;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "🌸🌿🌷";
+            font-size: 2rem;
+            letter-spacing: 12px;
+            opacity: 0.5;
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff0f5;
+            padding: 0 20px;
+            border-radius: 60px;
+            color: #d46b8b;
+            font-weight: normal;
+            line-height: 1;
+            text-shadow: 0 2px 4px white;
+        }
+
+        .name-title {
+            font-size: 4.2rem;
+            font-weight: 600;
+            color: #4a2f3a;
+            letter-spacing: 2px;
+            text-shadow: 4px 4px 0 #ffeef5, 0 6px 15px rgba(255, 160, 180, 0.3);
+            line-height: 1.1;
+            margin-bottom: 0.2rem;
+            word-break: break-word;
+        }
+
+        .name-title span {
+            background: linear-gradient(45deg, #b3405a, #921f4a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            padding: 0 0.2rem;
+        }
+
+        .sub-greeting {
+            font-size: 1.9rem;
+            font-weight: 300;
+            color: #662e4a;
+            background: rgba(255, 255, 240, 0.5);
+            display: inline-block;
+            padding: 0.4rem 2.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin-top: 0.8rem;
+            border: 1px solid #ffe1e7;
+            box-shadow: 0 4px 6px #ffd9e2;
+        }
+
+        .sub-greeting strong {
+            font-weight: 500;
+            background: #fff0d7;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-left: 0.7rem;
+            color: #b13e5c;
+        }
+
+        /* main content — two columns */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            padding: 2.8rem 2.2rem 2.2rem 2.2rem;
+        }
+
+        @media (max-width: 650px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .name-title {
+                font-size: 3.2rem;
+            }
+        }
+
+        /* left column – message */
+        .message-box {
+            background: #fffefc;
+            border-radius: 2.5rem 2.5rem 2.5rem 0.8rem;
+            padding: 2rem 1.8rem;
+            box-shadow: 20px 20px 30px rgba(200, 120, 140, 0.1);
+            border: 1px solid white;
+        }
+
+        .wreath {
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .greeting-text {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #3f2d36;
+            margin-bottom: 1.5rem;
+        }
+
+        .greeting-text p {
+            margin-top: 1rem;
+            padding-left: 0.5rem;
+            border-left: 4px solid #ffafc2;
+        }
+
+        .signature {
+            font-size: 1.8rem;
+            margin-top: 2rem;
+            text-align: right;
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            color: #b34e6b;
+            border-top: 2px dotted #ffc1cc;
+            padding-top: 1rem;
+        }
+
+        .emoji-row {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin: 0.7rem 0;
+        }
+
+        /* right column – flowers & qualities */
+        .flowers-panel {
+            background: #faf0f5;
+            border-radius: 2.5rem 0.8rem 2.5rem 2.5rem;
+            padding: 2rem 1.8rem;
+            box-shadow: -8px 15px 25px #fcd5df;
+            border: 1px solid #ffeef2;
+        }
+
+        .flowers-panel h3 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #952d4b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flowers-panel h3 i {
+            font-size: 2.3rem;
+        }
+
+        .flower-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 1.8rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .flower-item {
+            background: white;
+            padding: 0.6rem 1.5rem 0.6rem 1rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 0 #f3b3c2;
+            border: 1px solid #ffc4d2;
+        }
+
+        /* mom's qualities list (custom for Iryna) */
+        .qualities {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .qualities p {
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: #64273f;
+            margin-bottom: 0.8rem;
+        }
+
+        .qualities ul {
+            list-style: none;
+        }
+
+        .qualities li {
+            font-size: 1.25rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #fec8d3;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qualities li:last-child {
+            border-bottom: none;
+        }
+
+        .qualities li span {
+            background: #ffe2ea;
+            border-radius: 30px;
+            padding: 0.1rem 1rem;
+        }
+
+        /* footer with march 8 */
+        .footer-note {
+            background: #ffe4d6;
+            padding: 1rem 2rem;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: #4d2e3b;
+            border-top: 2px solid #ffccd9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note .big-date {
+            background: #d63e6c;
+            color: white;
+            padding: 0.3rem 1.8rem;
+            border-radius: 40px;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* micro-animations */
+        .flower-item, .qualities li {
+            transition: all 0.2s;
+        }
+        .flower-item:hover {
+            transform: scale(1.03) translateY(-3px);
+            background: #fff2f7;
+        }
+        .card:hover {
+            box-shadow: 0 40px 60px rgba(200, 110, 140, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- top section with mom's name -->
+        <div class="hero">
+            <div class="name-title">
+                для <span>Ірини</span> 🩷
+            </div>
+            <div class="sub-greeting">
+                з 8 березня <strong>матусю</strong>
+            </div>
+        </div>
+
+        <!-- main grid : heartfelt message + flowers & qualities -->
+        <div class="content-grid">
+            <!-- left side – personal letter -->
+            <div class="message-box">
+                <div class="wreath">🌷🌸🌷</div>
+                <div class="greeting-text">
+                    <p style="font-size:1.5rem; font-weight:400; border-left-color:#f28b9f;">Дорога Ірина!</p>
+                    <p>
+                        У цей весняний день, 8 березня, хочу сказати тобі найголовніше: 
+                        ти — найніжніше сонце, найсильніше крило і найкраща мама у світі. 
+                        Твоя усмішка зігріває краще за березневі промені.
+                    </p>
+                    <p>
+                        Нехай цей день пахне тюльпанами, мімозою і щастям. 
+                        Ти заслуговуєш на квіти, турботу й ніжність щодня. 
+                        Дякую за твоє безмежне тепло.
+                    </p>
+                </div>
+                <div class="emoji-row">
+                    💐🌺🌷🌼🌸
+                </div>
+                <div class="signature">
+                    з любов'ю, твоя дитина 🤍
+                </div>
+            </div>
+
+            <!-- right side – flowers & special qualities of Iryna -->
+            <div class="flowers-panel">
+                <h3>
+                    <i>🌿</i> для Ірини <i>🌿</i>
+                </h3>
+                <!-- flower assortment -->
+                <div class="flower-list">
+                    <div class="flower-item">🌷 тюльпани</div>
+                    <div class="flower-item">🌼 мімоза</div>
+                    <div class="flower-item">🌸 ніжність</div>
+                    <div class="flower-item">🌺 півонії</div>
+                    <div class="flower-item">🌹 троянди</div>
+                    <div class="flower-item">💮 проліски</div>
+                </div>
+
+                <!-- unique qualities of mom (Iryna) -->
+                <div class="qualities">
+                    <p>✨ Ірина — це...</p>
+                    <ul>
+                        <li><span>❤️</span> безмежна доброта</li>
+                        <li><span>🌞</span> сяюча посмішка</li>
+                        <li><span>🤲</span> ніжні руки</li>
+                        <li><span>🏡</span> затишок і тепло</li>
+                        <li><span>🌟</span> мудрість і сила</li>
+                        <li><span>🎵</span> пісня, що зігріває</li>
+                    </ul>
+                </div>
+
+                <!-- small decorative element -->
+                <div style="margin-top: 1.8rem; text-align: center; font-size: 1.5rem; color: #b35773;">
+                    ⋆｡°✩ завжди в серці ✩°｡⋆
+                </div>
+            </div>
+        </div>
+
+        <!-- footer with march 8th greeting (both languages) -->
+        <div class="footer-note">
+            <span>🌹  Березень 2025  🌹</span>
+            <span class="big-date">8 БЕРЕЗНЯ</span>
+            <span>🌷  Happy March 8  🌷</span>
+        </div>
+    </div>
+
+    <!-- tiny extra detail: floating label "Iryna" in the corner (just for charm) -->
+    <div style="position: fixed; bottom: 12px; right: 16px; opacity: 0.3; font-size: 1rem; color:#a6516b; pointer-events: none; background: rgba(255,255,255,0.4); padding: 4px 15px; border-radius: 60px; backdrop-filter: blur(2px);">
+        💝 для Ірини
+    </div>
+</body>
+</html>
